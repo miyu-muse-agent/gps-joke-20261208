@@ -19,6 +19,10 @@ LINE = (
 if not 1 <= len(LINE) <= 200:
     sys.exit("joke line is outside the 1-200 character gate")
 
+# The entry must be exactly one line: refuse an embedded newline.
+if "\n" in LINE:
+    sys.exit("joke line must be a single line")
+
 
 def main() -> None:
     sys.stdout.write(LINE + "\n")
